@@ -19,11 +19,21 @@ Python (`tkinter`, `os`, `shutil`, `winreg`, `subprocess`).
    `HKLM\WOW6432Node` e `HKCU`) e desinstala rodando o
    `UninstallString` de cada um. Fora do Windows, levanta
    `RuntimeError` de forma controlada.
-4. **Interface** (`gui.py`) — duas abas (`ttk.Notebook`): "Arquivos não
-   usados" e "Apps instalados", com seleção múltipla e confirmação
-   antes de qualquer exclusão/desinstalação irreversível. Operações
-   demoradas rodam em thread separada; o resultado volta pra thread
-   principal via `self.after(0, callback)`.
+4. **Arquivos duplicados** (`duplicados.py`) — agrupa arquivos por
+   tamanho e, entre os que colidem, compara hash SHA-256 do conteúdo
+   pra achar duplicatas exatas. Ignora as mesmas pastas de sistema do
+   scanner e arquivos vazios.
+5. **Otimização básica da máquina** (`otimizacao.py`) — verificações
+   somente leitura: espaço livre em disco, memória RAM disponível,
+   quantidade de itens de inicialização (chave `Run` do registro) e
+   tamanho da pasta de temporários. Não altera nada na máquina.
+6. **Interface** (`gui.py`) — três abas (`ttk.Notebook`): "Arquivos não
+   usados", "Arquivos duplicados" e "Apps instalados", com seleção
+   múltipla e confirmação antes de qualquer exclusão/desinstalação
+   irreversível; mais um botão "Otimização da máquina" que abre uma
+   janela separada (`Toplevel`) com o resultado das verificações.
+   Operações demoradas rodam em thread separada; o resultado volta pra
+   thread principal via `self.after(0, callback)`.
 
 ## Build
 
@@ -43,7 +53,7 @@ que valida a falha graciosa (`RuntimeError`) fora do Windows.
 
 ## Roadmap
 
-- [ ] Localizar arquivos duplicados por hash
+- [x] Localizar arquivos duplicados por hash
 - [ ] Limpeza de temporários (`%TEMP%`, cache de navegador, logs antigos)
 - [ ] Destaque específico pra pasta Downloads
 - [ ] Gerenciador de itens de inicialização do Windows (startup)
