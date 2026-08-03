@@ -27,11 +27,21 @@ Python (`tkinter`, `os`, `shutil`, `winreg`, `subprocess`).
    somente leitura: espaço livre em disco, memória RAM disponível,
    quantidade de itens de inicialização (chave `Run` do registro) e
    tamanho da pasta de temporários. Não altera nada na máquina.
-6. **Interface** (`gui.py`) — três abas (`ttk.Notebook`): "Arquivos não
+6. **Agendamento por inatividade** (`agendador.py`) — monitora, em
+   background (`threading.Timer` encadeado), há quanto tempo o
+   mouse/teclado estão parados (`GetLastInputInfo`). Ao ultrapassar o
+   limite configurado — só dentro de uma janela de horário escolhida
+   pelo usuário (ex.: só das 09h às 16h) — abre o programa selecionado
+   e simula um clique numa posição capturada da tela, pra selecionar a
+   janela. Dispara uma vez por período de ociosidade; continua rodando
+   mesmo com a janela de configuração fechada, enquanto o App
+   Facilitador estiver aberto.
+7. **Interface** (`gui.py`) — três abas (`ttk.Notebook`): "Arquivos não
    usados", "Arquivos duplicados" e "Apps instalados", com seleção
    múltipla e confirmação antes de qualquer exclusão/desinstalação
-   irreversível; mais um botão "Otimização da máquina" que abre uma
-   janela separada (`Toplevel`) com o resultado das verificações.
+   irreversível; mais dois botões que abrem janelas separadas
+   (`Toplevel`): "Otimização da máquina" (resultado das verificações) e
+   "Agendamento" (configuração do monitor de inatividade).
    Operações demoradas rodam em thread separada; o resultado volta pra
    thread principal via `self.after(0, callback)`.
 
