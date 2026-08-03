@@ -22,7 +22,7 @@ class TestDuplicados(unittest.TestCase):
 
     def test_finds_files_with_identical_content(self):
         a = self._make_file("a.txt", "conteudo repetido")
-        b = self._make_file("sub/b.txt", "conteudo repetido")
+        b = self._make_file(os.path.join("sub", "b.txt"), "conteudo repetido")
 
         groups = duplicados.find_duplicate_files(self.root)
 
